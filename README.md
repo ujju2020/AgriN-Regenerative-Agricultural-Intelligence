@@ -48,20 +48,56 @@ Build an interoperable digital agriculture network — inspired by the BRICS Agr
 
 ## 🛠️ Technology Stack
 
-| Layer | Technology Used |
-| :--- | :--- |
-| **Frontend Framework** | **React 18** + **Vite** |
-| **Styling & Theme** | **Tailwind CSS** (Custom Glassmorphism & Dark/Light Theme) |
-| **GIS Mapping** | **Leaflet** & **React-Leaflet** |
-| **Data Analytics & Charts** | **Chart.js** & **React-Chartjs-2** |
-| **Icons & UI Utilities** | **Lucide React** |
-| **Standards Compliance** | **BRICS Open AgriN Data Protocol (JSON-LD)** |
+- **Frontend Framework**: React 18, Vite
+- **Styling & Theme**: Tailwind CSS (Custom Glassmorphism & Climate/Agri Theme)
+- **GIS & Mapping**: Leaflet, React-Leaflet
+- **Data Analytics & Charts**: Chart.js, React-Chartjs-2
+- **Icons & UI Utilities**: Lucide React
+- **Standards Compliance**: BRICS Open AgriN Data Protocol (JSON-LD)
 
 ---
 
-## 📂 Project Structure
+## ⚡ Getting Started & Installation
 
-```text
+### Prerequisites
+- Node.js (`v18.x` or higher)
+- NPM (`v9.x` or higher)
+
+### 1. Clone & Install Dependencies
+```bash
+git clone https://github.com/ujju2020/AgriN-Regenerative-Agricultural-Intelligence.git
+cd AgriN-Regenerative-Agricultural-Intelligence
+npm install
+```
+
+### 2. Start the Frontend Development Server
+```bash
+npm run dev
+```
+*Frontend runs on `http://localhost:3000`.*
+
+### 3. Cloud Deployment (Zero-Cost Firebase Hosting)
+
+The platform is pre-configured for instant zero-cost hosting on **Firebase Hosting** (Google Cloud) or any static SPA host (Vercel / Netlify / GitHub Pages):
+
+```bash
+# 1. Build production static bundle
+npm run build
+
+# 2. Deploy live to Firebase Hosting
+firebase deploy
+# or using shortcut script
+npm run deploy
+```
+
+* **Live Demo**: [https://agrin-brics.web.app](https://agrin-brics.web.app)
+* **Configuration**: Pre-configured in [`firebase.json`](file:///c:/Users/Administration/Desktop/VibeCoding/AgriN-Regenerative-Agricultural-Intelligence/firebase.json) (SPA rewrite rules & static `dist` target).
+
+---
+
+## 📂 Repository Structure
+
+```
 AgriN-Regenerative-Agricultural-Intelligence/
 ├── public/
 │   └── assets/                  # Hero banner & crop pathology leaf images
@@ -77,36 +113,45 @@ AgriN-Regenerative-Agricultural-Intelligence/
 │   ├── index.css                # Custom CSS, Glassmorphic styling & Tailwind imports
 │   └── main.jsx                 # React Entrypoint
 ├── index.html                   # HTML template with Google Fonts & Leaflet CSS
-├── package.json                 # Project dependencies & scripts
+├── firebase.json                # Firebase hosting setup & SPA rewrite rules
+├── .firebaserc                  # Firebase project mapping
+├── package.json                 # Project dependencies & build/deploy scripts
 ├── tailwind.config.js           # Theme extensions for Agri & BRICS colors
-└── vite.config.js               # Vite build configuration
+├── vite.config.js               # Vite build configuration
+└── README.md                    # Comprehensive project documentation
 ```
 
 ---
 
-## ⚡ Getting Started
+## 📑 BRICS Interoperability Standard Payload Example (`GeoJSON-LD`)
 
-### Prerequisites
-- **Node.js**: v18.0.0 or higher
-- **NPM**: v9.0.0 or higher
-
-### Installation & Local Run
-
-1. **Install Dependencies**:
-   ```bash
-   npm install
-   ```
-
-2. **Start Local Development Server**:
-   ```bash
-   npm run dev
-   ```
-   Open `http://localhost:3000` in your browser.
-
-3. **Build for Production**:
-   ```bash
-   npm run build
-   ```
+```json
+{
+  "@context": "https://brics-agri.org/schemas/v1/crop-telemetry.jsonld",
+  "type": "FeatureCollection",
+  "bricsAgriNodeId": "in-icar-delhi",
+  "sovereigntyOwner": "India",
+  "federatedModelVersion": "v3.1.0-AgriN-Aggregated",
+  "timestamp": "2026-08-23T00:00:00.000Z",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {
+        "type": "Point",
+        "coordinates": [77.2090, 28.6139]
+      },
+      "properties": {
+        "regionName": "Indo-Gangetic Wheat-Rice Belt",
+        "soilOrganicMatter": "1.42%",
+        "ndviIndex": 0.74,
+        "recommendedCoverCrop": "Crimson Clover",
+        "syntheticNDisplacementKgHa": 45.2,
+        "privacyEncryptedGradients": true
+      }
+    }
+  ]
+}
+```
 
 ---
 
@@ -117,4 +162,3 @@ AgriN-Regenerative-Agricultural-Intelligence/
 **Email**: [ujjwalkumarbhowmick30@gmail.com](mailto:ujjwalkumarbhowmick30@gmail.com)  
 
 Distributed under the **MIT License** & **Open BRICS AgriN Digital Public Good (DPG) License**. Dedicated to accelerating cross-border cooperation on sustainable food production and climate-resilient agriculture.
-
